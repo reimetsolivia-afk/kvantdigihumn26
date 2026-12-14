@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Kass</title>
+
+    <script>
+      function joonista() {
+
+        let h = tahvel2.getContext("2d");
+
+        h.strokeStyle = "black";
+        h.lineWidth = 2;
+		
+		// body
+        h.beginPath();
+        h.moveTo(70, 80);
+        h.lineTo(230, 80);
+        h.lineTo(230, 250);
+        h.lineTo(70, 250);
+        h.lineTo(70, 80);
+        h.stroke();
+
+        // ears
+        h.beginPath();
+        h.moveTo(70, 80);
+        h.lineTo(90, 30);
+        h.lineTo(120, 80);
+        h.stroke();
+
+        h.beginPath();
+        h.moveTo(180, 80);
+        h.lineTo(210, 30);
+        h.lineTo(230, 80);
+        h.stroke();
+
+        // eyes
+        h.beginPath();
+        h.arc(120, 145, 7, 0, 2 * Math.PI);
+        h.stroke();
+
+        h.beginPath();
+        h.arc(180, 145, 7, 0, 2 * Math.PI);
+        h.stroke();
+
+        // nose
+		h.beginPath();
+		h.moveTo(145, 160);
+		h.lineTo(155, 160);
+		h.lineTo(150, 168);
+		h.lineTo(145, 160);
+		h.stroke();
+		
+		// mouth
+		h.beginPath();
+		h.moveTo(150, 168);
+		h.lineTo(150, 178);
+		h.lineTo(140, 185);
+
+		h.moveTo(150, 178);
+		h.lineTo(160, 185);
+		h.stroke();
+
+        // whiskers
+		h.beginPath();
+		h.moveTo(110, 165);
+		h.lineTo(50, 150);
+		h.moveTo(110, 175);
+		h.lineTo(50, 180);
+
+		h.moveTo(190, 165);
+		h.lineTo(250, 150);
+		h.moveTo(190, 175);
+		h.lineTo(250, 180);
+		h.stroke();
+
+        // tail
+        h.beginPath();
+        h.moveTo(230, 210);
+        h.lineTo(270, 210);
+        h.lineTo(270, 150);
+        h.lineTo(285, 150);
+        h.lineTo(285, 225);
+        h.lineTo(230, 225);
+        h.stroke();
+      }
+    </script>
+  </head>
+
+  <body onload="joonista()">
+
+    <h1>Joonistamine - kastikujuline kass</h1>
+
+    <canvas id="tahvel2" width="350" height="300">
+    </canvas>
+
+  </body>
+</html>
