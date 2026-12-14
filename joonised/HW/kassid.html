@@ -1,0 +1,142 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Kassid</title>
+
+    <script>
+      let g;
+
+      // Funktsioon kassi joonistamiseks
+      // x, y - kassi asukoht
+      // laius - kassi keha laius
+      // pikkus - kassi keha kõrgus
+      // silmaRaadius - silmade suurus
+      // varv - kassi värv
+
+      function kass(x, y, laius, pikkus, silmaRaadius, varv, silmaVarv, ninaVarv) {
+
+        let sx = laius / 160;
+        let sy = pikkus / 170;
+
+        // kõrvad
+        g.fillStyle = varv;
+        g.strokeStyle = "black";
+        g.lineWidth = 2;
+
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + 20*sx, y - 50*sy);
+        g.lineTo(x + 50*sx, y);
+        g.closePath();
+        g.fill();
+        g.stroke();
+
+        g.beginPath();
+        g.moveTo(x + 110*sx, y);
+        g.lineTo(x + 140*sx, y - 50*sy);
+        g.lineTo(x + 160*sx, y);
+        g.closePath();
+        g.fill();
+        g.stroke();
+
+        // keha
+        g.beginPath();
+        g.rect(x, y, laius, pikkus);
+        g.fillStyle = varv;
+        g.fill();
+        g.stroke();
+
+        // silmad
+		g.fillStyle = silmaVarv;
+
+		g.beginPath();
+		g.arc(x + 50*sx, y + 65*sy,
+			silmaRaadius, 0, 2 * Math.PI);
+		g.fill();
+
+		g.beginPath();
+		g.arc(x + 110*sx, y + 65*sy,
+			silmaRaadius, 0, 2 * Math.PI);
+		g.fill();
+
+        // nina
+		g.fillStyle = ninaVarv;
+        g.beginPath();
+        g.moveTo(x + 75*sx, y + 80*sy);
+        g.lineTo(x + 85*sx, y + 80*sy);
+        g.lineTo(x + 80*sx, y + 88*sy);
+        g.closePath();
+        g.fill();
+
+        // suu
+        g.beginPath();
+        g.moveTo(x + 80*sx, y + 88*sy);
+        g.lineTo(x + 80*sx, y + 98*sy);
+        g.lineTo(x + 70*sx, y + 105*sy);
+
+        g.moveTo(x + 80*sx, y + 98*sy);
+        g.lineTo(x + 90*sx, y + 105*sy);
+        g.stroke();
+
+        // vurrud
+        g.beginPath();
+
+        g.moveTo(x + 40*sx, y + 85*sy);
+        g.lineTo(x - 20*sx, y + 70*sy);
+
+        g.moveTo(x + 40*sx, y + 95*sy);
+        g.lineTo(x - 20*sx, y + 100*sy);
+
+        g.moveTo(x + 120*sx, y + 85*sy);
+        g.lineTo(x + 180*sx, y + 70*sy);
+
+        g.moveTo(x + 120*sx, y + 95*sy);
+        g.lineTo(x + 180*sx, y + 100*sy);
+
+        g.stroke();
+
+        // saba
+        g.beginPath();
+        g.moveTo(x + 160*sx, y + 130*sy);
+        g.lineTo(x + 200*sx, y + 130*sy);
+        g.lineTo(x + 200*sx, y + 70*sy);
+        g.lineTo(x + 215*sx, y + 70*sy);
+        g.lineTo(x + 215*sx, y + 145*sy);
+        g.lineTo(x + 160*sx, y + 145*sy);
+        g.closePath();
+
+        g.fillStyle = varv;
+        g.fill();
+        g.stroke();
+      }
+
+      function joonista() {
+
+        g = tahvel.getContext("2d");
+
+        g.clearRect(0, 0, 900, 500);
+
+        //Kass(x, y, laius, pikkus, silmaRaadius, varv, silmaVarv, ninaVarv)
+
+        kass(100, 130, 160, 170, 7, "black", "yellow", "yellow");
+
+        kass(400, 130, 160, 150, 12, "orange", "#114F20", "black");
+
+        kass(680, 130, 120, 200, 5, "white", "#309BFF", "pink");
+		
+		kass(900, 130, 190, 160, 8, "pink", "black", "black");
+
+      }
+
+    </script>
+  </head>
+
+  <body onload="joonista()">
+
+    <h1>Kassid</h1>
+
+    <canvas id="tahvel" width="1500" height="500">
+    </canvas>
+
+  </body>
+</html>
