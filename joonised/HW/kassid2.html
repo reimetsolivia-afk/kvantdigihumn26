@@ -1,0 +1,186 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Kassid2</title>
+
+    <script>
+      let g;
+      let kassiAndmed = [];
+
+      // Funktsioon kassi joonistamiseks
+      // x, y - kassi asukoht
+      // laius - kassi keha laius
+      // pikkus - kassi keha kõrgus
+      // silmaRaadius - silmade suurus
+      // varv - kassi värv
+
+      function kass(x, y, laius, pikkus, silmaRaadius, varv, silmaVarv, ninaVarv) {
+
+        let sx = laius / 160;
+        let sy = pikkus / 170;
+
+        // kõrvad
+        g.fillStyle = varv;
+        g.strokeStyle = "black";
+        g.lineWidth = 2;
+
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + 20*sx, y - 50*sy);
+        g.lineTo(x + 50*sx, y);
+        g.closePath();
+        g.fill();
+        g.stroke();
+
+        g.beginPath();
+        g.moveTo(x + 110*sx, y);
+        g.lineTo(x + 140*sx, y - 50*sy);
+        g.lineTo(x + 160*sx, y);
+        g.closePath();
+        g.fill();
+        g.stroke();
+
+        // keha
+        g.beginPath();
+        g.rect(x, y, laius, pikkus);
+        g.fillStyle = varv;
+        g.fill();
+        g.stroke();
+
+        // silmad
+        g.fillStyle = silmaVarv;
+
+        g.beginPath();
+        g.arc(x + 50*sx, y + 65*sy,
+            silmaRaadius, 0, 2 * Math.PI);
+        g.fill();
+
+        g.beginPath();
+        g.arc(x + 110*sx, y + 65*sy,
+            silmaRaadius, 0, 2 * Math.PI);
+        g.fill();
+
+        // nina
+        g.fillStyle = ninaVarv;
+        g.beginPath();
+        g.moveTo(x + 75*sx, y + 80*sy);
+        g.lineTo(x + 85*sx, y + 80*sy);
+        g.lineTo(x + 80*sx, y + 88*sy);
+        g.closePath();
+        g.fill();
+
+        // suu
+        g.beginPath();
+        g.moveTo(x + 80*sx, y + 88*sy);
+        g.lineTo(x + 80*sx, y + 98*sy);
+        g.lineTo(x + 70*sx, y + 105*sy);
+
+        g.moveTo(x + 80*sx, y + 98*sy);
+        g.lineTo(x + 90*sx, y + 105*sy);
+        g.stroke();
+
+        // vurrud
+        g.beginPath();
+
+        g.moveTo(x + 40*sx, y + 85*sy);
+        g.lineTo(x - 20*sx, y + 70*sy);
+
+        g.moveTo(x + 40*sx, y + 95*sy);
+        g.lineTo(x - 20*sx, y + 100*sy);
+
+        g.moveTo(x + 120*sx, y + 85*sy);
+        g.lineTo(x + 180*sx, y + 70*sy);
+
+        g.moveTo(x + 120*sx, y + 95*sy);
+        g.lineTo(x + 180*sx, y + 100*sy);
+
+        g.stroke();
+
+        // saba
+        g.beginPath();
+        g.moveTo(x + 160*sx, y + 130*sy);
+        g.lineTo(x + 200*sx, y + 130*sy);
+        g.lineTo(x + 200*sx, y + 70*sy);
+        g.lineTo(x + 215*sx, y + 70*sy);
+        g.lineTo(x + 215*sx, y + 145*sy);
+        g.lineTo(x + 160*sx, y + 145*sy);
+        g.closePath();
+
+        g.fillStyle = varv;
+        g.fill();
+        g.stroke();
+      }
+
+      // Laeme andmed Google Sheetsist
+      function laeAndmed() {
+        fetch("https://docs.google.com/spreadsheets/d/e/2PACX-1vSb7bZW80MvSZeP8LW3QQ54esJT9TQZxUtW8WsmSLRzvpd2oe0c0fCVRDHUA4k2Bla_bdVIt7z2DIkx/pub?gid=0&single=true&output=csv")
+          .then(d => d.text())
+          .then(loe);
+      }
+
+      // Loeme Google Sheetsist saadud andmed
+      function loe(tekst) {
+
+        let read = tekst.trim().split(/\r?\n/);
+
+        kassiAndmed = [];
+
+        for (let i = 1; i < read.length; i++) {
+
+          let veerud = read[i].split(",");
+
+          let kass = {
+            x: Number(veerud[0]),
+            y: Number(veerud[1]),
+            laius: Number(veerud[2]),
+            pikkus: Number(veerud[3]),
+            silmaRaadius: Number(veerud[4]),
+            varv: veerud[5],
+            silmaVarv: veerud[6],
+            ninaVarv: veerud[7]
+          };
+
+          kassiAndmed.push(kass);
+        }
+
+        joonista();
+      }
+
+      function joonista() {
+
+        g = tahvel.getContext("2d");
+
+        g.clearRect(0, 0, 1500, 500);
+
+        // Joonistame kassid Google Sheetsi andmete põhjal
+
+        for (let i = 0; i < kassiAndmed.length; i++) {
+
+          let d = kassiAndmed[i];
+
+          kass(
+            d.x,
+            d.y,
+            d.laius,
+            d.pikkus,
+            d.silmaRaadius,
+            d.varv,
+            d.silmaVarv,
+            d.ninaVarv
+          );
+
+        }
+      }
+
+    </script>
+  </head>
+
+  <body onload="laeAndmed()">
+
+    <h1>Kassid</h1>
+
+    <canvas id="tahvel" width="1500" height="500">
+    </canvas>
+
+  </body>
+</html>
